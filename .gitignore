@@ -3,6 +3,7 @@ __pycache__
 *~
 libkrunfw.so*
 libkrunfw.*.dylib
+libkrunfw.dll
 kernel.c
 vmlinux
 /tarballs
