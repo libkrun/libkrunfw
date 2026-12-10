@@ -30,6 +30,30 @@ jobs:
           GITHUB_TOKEN: ${{ github.TOKEN }}
         shell: bash
 
+  build-windows:
+    name: Build package for Windows x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v2
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y make gcc bc bison flex elfutils python3-pyelftools curl patch libelf-dev gcc-mingw-w64-x86-64
+
+      - name: Build Windows x86_64 package
+        run: |
+          make OS=Windows
+          make OS=Windows PREFIX=tmp install
+          cd tmp
+          tar czf ../libkrunfw-windows-x86_64.tgz bin
+          cd ..
+          rm -fr tmp
+          gh release upload ${{github.event.release.tag_name}} libkrunfw-windows-x86_64.tgz
+          make OS=Windows clean
+        env:
+          GITHUB_TOKEN: ${{ github.TOKEN }}
+        shell: bash
+
   build-aarch64:
     name: Build package for aarch64
     runs-on: ubuntu-24.04-arm
