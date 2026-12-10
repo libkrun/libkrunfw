@@ -1,0 +1,17 @@
+name: Build Windows library
+on: [pull_request, create]
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    name: Build Windows x86_64 library
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v2
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y make gcc bc bison flex elfutils python3-pyelftools curl patch libelf-dev gcc-mingw-w64-x86-64
+
+      - name: Build Windows x86_64 library
+        run: make -j"$(nproc)" OS=Windows
