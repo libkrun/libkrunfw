@@ -12,7 +12,9 @@ We've moved from carrying downstream patches in a directory, to using a series o
 
 These branches won't be force pushed, always preserving the commit history.
 
-- [libkrunfw-linux-6.12.x](https://github.com/libkrun/linux/tree/libkrunfw-linux-6.12.x): Main branch used in libkrunfw.
+- [libkrunfw-linux-7.3.8](https://github.com/libkrun/linux/tree/libkrunfw-linux-7.3.8): Current branch used in libkrunfw.
+- [libkrunfw-linux-7.3.x](https://github.com/libkrun/linux/tree/libkrunfw-linux-7.3.x): Old 7.x branches used in libkrunfw.
+- [libkrunfw-linux-6.12.x](https://github.com/libkrun/linux/tree/libkrunfw-linux-6.12.x): Old 6.x branch used in libkrunfw.
 
 ### Development branches
 
