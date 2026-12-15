@@ -56,7 +56,6 @@ endif
 
 ifeq ($(OS),Windows)
     CC := x86_64-w64-mingw32-gcc
-    VARIANT := -windows
 endif
 
 KBUNDLE_TYPE_x86_64 = vmlinux

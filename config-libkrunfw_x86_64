@@ -1962,7 +1962,10 @@ CONFIG_VHOST_TASK=y
 #
 # Microsoft Hyper-V guest support
 #
-# CONFIG_HYPERV is not set
+CONFIG_HYPERV=y
+CONFIG_HYPERV_TIMER=y
+CONFIG_HYPERV_UTILS=y
+CONFIG_PCI_HYPERV=y
 # end of Microsoft Hyper-V guest support
 
 # CONFIG_GREYBUS is not set
