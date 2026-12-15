@@ -112,7 +112,7 @@ make MACOS_BUILDER=native
 
 #### How it works
 
-The Windows build uses a dedicated kernel configuration (`config-libkrunfw-windows_x86_64`) that enables Hyper-V guest enlightenments (`CONFIG_HYPERV`, `CONFIG_HYPERV_TIMER`, `CONFIG_HYPERV_UTILS`), allowing the guest kernel to take advantage of the Windows Hypervisor Platform (WHP).
+The Windows build uses the same kernel configuration as the Linux x86_64 build (`config-libkrunfw_x86_64`). That configuration enables both the KVM guest support used on Linux and the Hyper-V guest enlightenments (`CONFIG_HYPERV`, `CONFIG_HYPERV_TIMER`, `CONFIG_HYPERV_UTILS`, `CONFIG_PCI_HYPERV`), allowing the guest kernel to take advantage of the Windows Hypervisor Platform (WHP).
 
 The kernel bundle is aligned to 4K pages (instead of 64K on Linux) to match the page granularity used by x86_64 Windows and WHP, avoiding alignment mismatches when the VMM maps the kernel into guest memory.
 
@@ -125,7 +125,7 @@ make OS=Windows
 
 This will:
 1. Download and patch the kernel sources.
-2. Build the kernel using the Windows-specific configuration.
+2. Build the kernel using the x86_64 configuration.
 3. Generate the C bundle with 4K page alignment.
 4. Cross-compile `libkrunfw.dll` using `x86_64-w64-mingw32-gcc`.
 
@@ -138,7 +138,6 @@ This will:
 | x86_64         | 16         |
 | sev_x86_64     | 8          |
 | tdx_x86_64     | 8          |
-| windows_x86_64 | 16         |
 | aarch64        | 16         |
 | riscv64        | 16         |
 
