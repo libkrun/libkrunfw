@@ -1,11 +1,11 @@
 ABI_VERSION = 6
-FULL_VERSION = 6.1.0
-TIMESTAMP = "Fri Dec 11 04:28:05 PM CET 2026"
+FULL_VERSION = 6.1.1
+TIMESTAMP = "Thu Dec 17 11:27:06 CET 2026"
 
 KERNEL_VERSION = 7.3.8
-KERNEL_REMOTE = https://github.com/libkrun/linux/archive/refs/heads/libkrunfw-linux-$(KERNEL_VERSION).tar.gz
-KERNEL_TARBALL = tarballs/libkrunfw-linux-$(KERNEL_VERSION).tar.gz
-KERNEL_SOURCES = linux-libkrunfw-linux-$(KERNEL_VERSION)
+KERNEL_REMOTE = https://github.com/libkrun/linux/archive/refs/tags/v$(FULL_VERSION)-$(KERNEL_VERSION).tar.gz
+KERNEL_TARBALL = tarballs/v$(FULL_VERSION)-$(KERNEL_VERSION).tar.gz
+KERNEL_SOURCES = linux-$(FULL_VERSION)-$(KERNEL_VERSION)
 KERNEL_C_BUNDLE = kernel.c
 
 KERNEL_FLAGS = KBUILD_BUILD_TIMESTAMP=$(TIMESTAMP)
