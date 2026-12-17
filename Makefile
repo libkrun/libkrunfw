@@ -3,9 +3,8 @@ FULL_VERSION = 6.1.1
 TIMESTAMP = "Thu Dec 17 11:27:06 CET 2026"
 
 KERNEL_VERSION = 7.3.8
-KERNEL_REMOTE = https://github.com/libkrun/linux/archive/refs/tags/v$(FULL_VERSION)-$(KERNEL_VERSION).tar.gz
-KERNEL_TARBALL = tarballs/v$(FULL_VERSION)-$(KERNEL_VERSION).tar.gz
-KERNEL_SOURCES = linux-$(FULL_VERSION)-$(KERNEL_VERSION)
+KERNEL_TAG = v$(FULL_VERSION)-$(KERNEL_VERSION)
+KERNEL_SOURCES = linux-$(KERNEL_TAG)
 KERNEL_C_BUNDLE = kernel.c
 
 KERNEL_FLAGS = KBUILD_BUILD_TIMESTAMP=$(TIMESTAMP)
@@ -132,12 +131,8 @@ endif
 
 all: $(KRUNFW_BINARY_$(OS))
 
-$(KERNEL_TARBALL):
-	@mkdir -p tarballs
-	curl -L $(KERNEL_REMOTE) -o $(KERNEL_TARBALL)
-
-$(KERNEL_SOURCES): $(KERNEL_TARBALL)
-	tar xf $(KERNEL_TARBALL)
+$(KERNEL_SOURCES):
+	git clone --depth 1 --branch $(KERNEL_TAG) https://github.com/libkrun/linux.git $(KERNEL_SOURCES)
 	cp config-libkrunfw$(VARIANT)_$(GUESTARCH) $(KERNEL_SOURCES)/.config
 ifeq ($(OS),Darwin)
 ifeq ($(MACOS_BUILDER),native)
